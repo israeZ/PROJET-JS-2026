@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BookSpace</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="assets/css/app.css">
+</head>
+<body>
+    <div class="app-container">
+        <aside class="sidebar">
+            <div class="logo">
+                <h1>BookSpace</h1>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#" class="active" data-section="home"><i class="fas fa-home"></i> Home</a></li>
+                    <li><a href="#" data-section="books"><i class="fas fa-book"></i> My Books</a></li>
+                    <li><a href="#" data-section="authors"><i class="fas fa-user"></i> Authors</a></li>
+                    <li><a href="#" data-section="publishers"><i class="fas fa-building"></i> Publishers</a></li>
+                    <li><a href="#" data-section="loans"><i class="fas fa-exchange-alt"></i> Loans</a></li>
+                    <li><a href="#" data-section="users"><i class="fas fa-users"></i> Users</a></li>
+                    <li><a href="#" data-section="progress"><i class="fas fa-tasks"></i> Reading Progress</a></li>
+                    <li><a href="#" data-section="recommendations"><i class="fas fa-star"></i> Recommendations</a></li>
+                    <li><a href="#" data-section="stats"><i class="fas fa-chart-bar"></i> Reading Stats</a></li>
+                    <li><a href="#" data-section="quotes"><i class="fas fa-quote-right"></i> Book Quotes</a></li>
+                    <li><a href="#" data-section="challenge"><i class="fas fa-trophy"></i> Reading Challenge</a></li>
+                </ul>
+            </nav>
+        </aside>
+
+        <main class="main-content">
+            <header class="top-bar">
+                <div class="search-wrapper">
+                    <input type="text" id="search-input" class="search-input" placeholder="Search books...">
+                    <i class="fas fa-search search-icon"></i>
+                </div>
+                <div class="user-actions">
+                    <button id="add-book-btn" class="btn btn-primary"><i class="fas fa-plus"></i> Add Book</button>
+                    <button id="export-btn" class="btn btn-secondary"><i class="fas fa-file-export"></i> Export</button>
+                </div>
+                <div class="nav-right">
+                    <span id="user-name" class="nav-username"></span>
+                    <select id="lang-select" aria-label="Language selector">
+                        <option value="fr">Français</option>
+                        <option value="en">English</option>
+                        <option value="ar">العربية</option>
+                    </select>
+                    <button id="logout-btn" class="btn btn-text" style="display:none;">Logout</button>
+                </div>
+            </header>
+
+            <section id="home-section" class="dashboard-content">
+                <div class="welcome-card">
+                    <h2>Welcome to BookSpace</h2>
+                    <p>Manage your book collection, track your reading progress, and discover new books.</p>
+                </div>
+
+                <!-- Book slider added to home page -->
+                <div class="book-slider" id="book-slider">
+                    <button class="slider-arrow prev" aria-label="Previous">‹</button>
+                    <div class="slider-track" id="slider-track" role="list"></div>
+                    <button class="slider-arrow next" aria-label="Next">›</button>
+                </div>
+
+                <div class="quick-stats">
+                    <div class="stat-card">
+                        <h3>Books in Collection</h3>
+                        <p id="total-books">0</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Books Read</h3>
+                        <p id="books-read">0</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Reading Challenge Progress</h3>
+                        <p id="challenge-progress">0%</p>
+                    </div>
+                </div>
+            </section>
+
+            <section id="books-section" class="dashboard-content" style="display:none;">
+                <h2>My Books</h2>
+                <div class="table-controls">
+                    <div id="book-count" class="table-info">0 books</div>
+                    <div class="table-actions">
+                        <button id="sort-btn" class="btn btn-text"><i class="fas fa-sort"></i> Sort</button>
+                        <button id="filter-btn" class="btn btn-text"><i class="fas fa-filter"></i> Filter</button>
+                    </div>
+                                        <div class="table-pagination-controls">
+                                                <label>Show
+                                                    <select id="books-page-size">
+                                                        <option value="10">10</option>
+                                                        <option value="25">25</option>
+                                                        <option value="50">50</option>
+                                                    </select>
+                                                entries</label>
+                                                <div id="books-pagination" class="pagination"></div>
+                                        </div>
+                </div>
+                <table class="books-table">
+                    <thead>
+                        <tr>
+                            <th>Title</th>
+                            <th>Author</th>
+                            <th>ISBN</th>
+                            <th>Genre</th>
+                            <th>Publication Date</th>
+                            <th>Rating</th>
+                            <th>Progress</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="view-table-body"></tbody>
+                </table>
+            </section>
+
+            <section id="authors-section" class="dashboard-content" style="display:none;">
+                <h2>Authors</h2>
+                <div class="table-controls">
+                    <div id="author-count" class="table-info">0 authors</div>
+                    <div class="table-actions">
+                        <button id="add-author-btn" class="btn btn-primary"><i class="fas fa-plus"></i> Add Author</button>
+                        <button id="export-authors-btn" class="btn btn-text"><i class="fas fa-file-export"></i> Export</button>
+                    </div>
+                                        <div class="table-pagination-controls">
+                                                <label>Show
+                                                    <select id="authors-page-size">
+                                                        <option value="10">10</option>
+                                                        <option value="25">25</option>
+                                                        <option value="50">50</option>
+                                                    </select>
+                                                entries</label>
+                                                <div id="authors-pagination" class="pagination"></div>
+                                        </div>
+                </div>
+                <table class="books-table">
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Bio</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="authors-table-body"></tbody>
+                </table>
+            </section>
+
+            <section id="publishers-section" class="dashboard-content" style="display:none;">
+                <h2>Publishers</h2>
+                <div class="table-controls">
+                    <div id="publisher-count" class="table-info">0 publishers</div>
+                    <div class="table-actions">
+                        <button id="add-publisher-btn" class="btn btn-primary"><i class="fas fa-plus"></i> Add Publisher</button>
+                        <button id="export-publishers-btn" class="btn btn-text"><i class="fas fa-file-export"></i> Export</button>
+                    </div>
+                    <div class="table-pagination-controls">
+                        <label>Show
+                          <select id="publishers-page-size">
+                            <option value="10">10</option>
+                            <option value="25">25</option>
+                            <option value="50">50</option>
+                          </select>
+                        entries</label>
+                        <div id="publishers-pagination" class="pagination"></div>
+                    </div>
+                </div>
+                <table class="books-table">
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Country</th>
+                            <th>Website</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="publishers-table-body"></tbody>
+                </table>
+            </section>
+
+            <section id="loans-section" class="dashboard-content" style="display:none;">
+                <h2>Loans</h2>
+                <div class="table-controls">
+                    <div id="loan-count" class="table-info">0 loans</div>
+                    <div class="table-actions">
+                        <button id="add-loan-btn" class="btn btn-primary"><i class="fas fa-plus"></i> Add Loan</button>
+                        <button id="export-loans-btn" class="btn btn-text"><i class="fas fa-file-export"></i> Export</button>
+                    </div>
+                    <div class="table-pagination-controls">
+                        <label>Show
+                          <select id="loans-page-size">
+                            <option value="10">10</option>
+                            <option value="25">25</option>
+                            <option value="50">50</option>
+                          </select>
+                        entries</label>
+                        <div id="loans-pagination" class="pagination"></div>
+                    </div>
+                </div>
+                <table class="books-table">
+                    <thead>
+                        <tr>
+                            <th>Book</th>
+                            <th>User</th>
+                            <th>Start Date</th>
+                            <th>Due Date</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="loans-table-body"></tbody>
+                </table>
+            </section>
+
+            <section id="users-section" class="dashboard-content" style="display:none;">
+                <h2>Users</h2>
+                <div class="table-controls">
+                    <div id="user-count" class="table-info">0 users</div>
+                    <div class="table-actions">
+                        <button id="add-user-btn" class="btn btn-primary"><i class="fas fa-plus"></i> Add User</button>
+                        <button id="export-users-btn" class="btn btn-text"><i class="fas fa-file-export"></i> Export</button>
+                    </div>
+                    <div class="table-pagination-controls">
+                        <label>Show
+                          <select id="users-page-size">
+                            <option value="10">10</option>
+                            <option value="25">25</option>
+                            <option value="50">50</option>
+                          </select>
+                        entries</label>
+                        <div id="users-pagination" class="pagination"></div>
+                    </div>
+                </div>
+                <table class="books-table">
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Role</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="users-table-body"></tbody>
+                </table>
+            </section>
+
+            <section id="progress-section" class="dashboard-content" style="display:none;">
+                <h2>Reading Progress</h2>
+                <div id="progress-list"></div>
+                <button id="update-progress-btn" class="btn btn-primary">Update Progress</button>
+            </section>
+
+            <section id="recommendations-section" class="dashboard-content" style="display:none;">
+                <h2>Book Recommendations</h2>
+                <div id="recommendations-list"></div>
+            </section>
+
+            <section id="stats-section" class="dashboard-content" style="display:none;">
+                <h2>Reading Stats</h2>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <h3>Books Read</h3>
+                        <p id="books-read-count">0</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Pages Read</h3>
+                        <p id="pages-read-count">0</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Average Rating</h3>
+                        <p id="average-rating">0</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Reading Streak</h3>
+                        <p id="reading-streak">0 days</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Total Authors</h3>
+                        <p id="total-authors">0</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Active Users</h3>
+                        <p id="active-users">0</p>
+                    </div>
+                </div>
+                <div id="reading-charts">
+                    <div class="chart-row">
+                        <div class="chart-card"><canvas id="chart-pie"></canvas></div>
+                    </div>
+                    <div class="chart-row">
+                        <div class="chart-card"><canvas id="chart-bar"></canvas></div>
+                        <div class="chart-card"><canvas id="chart-line"></canvas></div>
+                    </div>
+                </div>"},{ 
+            </section>
+
+            <section id="quotes-section" class="dashboard-content" style="display:none;">
+                <h2>Book Quotes</h2>
+                <div id="quotes-list"></div>
+                <button id="add-quote-btn" class="btn btn-primary">Add Quote</button>
+            </section>
+
+            <section id="challenge-section" class="dashboard-content" style="display:none;">
+                <h2>Reading Challenge</h2>
+                <div class="challenge-progress">
+                    <h3>Current Challenge: <span id="challenge-goal">0</span> books</h3>
+                    <progress id="challenge-progress-bar" value="0" max="100"></progress>
+                    <p><span id="challenge-books-read">0</span> / <span id="challenge-total-books">0</span> books read</p>
+                </div>
+                <button id="set-challenge-btn" class="btn btn-primary">Set New Challenge</button>
+            </section>
+
+            <div id="message-section" class="message-section"></div>
+
+            <!-- Modals -->
+            <div id="book-modal" class="modal">
+                <div class="modal-content">
+                    <span class="close">&times;</span>
+                    <h2>Add/Edit Book</h2>
+                    <form id="book-form">
+                        <div class="form-group">
+                            <label for="name">Book Title</label>
+                            <input type="text" id="name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="writer">Author</label>
+                            <input type="text" id="writer" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="isbn">ISBN</label>
+                            <input type="text" id="isbn" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="genre">Genre</label>
+                            <select id="genre" required>
+                                <option value="">Select genre</option>
+                                <option value="Fiction">Fiction</option>
+                                <option value="Non-Fiction">Non-Fiction</option>
+                                <option value="Science Fiction">Science Fiction</option>
+                                <option value="Mystery">Mystery</option>
+                                <option value="Biography">Biography</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="publication-date">Publication Date</label>
+                            <input type="date" id="publication-date" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="rating">Rating</label>
+                            <input type="number" id="rating" min="1" max="5" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="pages">Total Pages</label>
+                            <input type="number" id="pages" min="1" required>
+                        </div>
+                        <div class="form-actions">
+                            <button type="submit" id="submit" class="btn btn-primary">Add Book</button>
+                            <button type="button" id="cancel-btn" class="btn btn-text">Cancel</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Login Modal moved to top-level so it won't be blurred -->
+
+            <div id="progress-modal" class="modal">
+                <div class="modal-content">
+                    <span class="close">&times;</span>
+                    <h2>Update Reading Progress</h2>
+                    <form id="progress-form"></form>
+                </div>
+            </div>
+
+            <div id="quote-modal" class="modal">
+                <div class="modal-content">
+                    <span class="close">&times;</span>
+                    <h2>Add Book Quote</h2>
+                    <form id="quote-form"></form>
+                </div>
+            </div>
+
+            <div id="challenge-modal" class="modal">
+                <div class="modal-content">
+                    <span class="close">&times;</span>
+                    <h2>Set Reading Challenge</h2>
+                    <form id="challenge-form"></form>
+                </div>
+            </div>
+
+            <!-- Author Modal -->
+            <div id="author-modal" class="modal">
+                <div class="modal-content">
+                    <span class="close">&times;</span>
+                    <h2>Add / Edit Author</h2>
+                    <form id="author-form">
+                        <input type="hidden" id="author-id">
+                        <div class="form-group">
+                            <label for="author-name">Name</label>
+                            <input type="text" id="author-name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="author-bio">Bio</label>
+                            <textarea id="author-bio"></textarea>
+                        </div>
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn-primary">Save</button>
+                            <button type="button" class="btn btn-text close">Cancel</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Publisher Modal -->
+            <div id="publisher-modal" class="modal">
+                <div class="modal-content">
+                    <span class="close">&times;</span>
+                    <h2>Add / Edit Publisher</h2>
+                    <form id="publisher-form">
+                        <input type="hidden" id="publisher-id">
+                        <div class="form-group">
+                            <label for="publisher-name">Name</label>
+                            <input type="text" id="publisher-name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="publisher-country">Country</label>
+                            <input type="text" id="publisher-country">
+                        </div>
+                        <div class="form-group">
+                            <label for="publisher-website">Website</label>
+                            <input type="url" id="publisher-website">
+                        </div>
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn-primary">Save</button>
+                            <button type="button" class="btn btn-text close">Cancel</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Loan Modal -->
+            <div id="loan-modal" class="modal">
+                <div class="modal-content">
+                    <span class="close">&times;</span>
+                    <h2>Add / Edit Loan</h2>
+                    <form id="loan-form">
+                        <input type="hidden" id="loan-id">
+                        <div class="form-group">
+                            <label for="loan-book">Book (title or ISBN)</label>
+                            <input type="text" id="loan-book" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="loan-user">User (email)</label>
+                            <input type="email" id="loan-user" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="loan-start">Start Date</label>
+                            <input type="date" id="loan-start">
+                        </div>
+                        <div class="form-group">
+                            <label for="loan-due">Due Date</label>
+                            <input type="date" id="loan-due">
+                        </div>
+                        <div class="form-group">
+                            <label for="loan-status">Status</label>
+                            <select id="loan-status"><option value="ongoing">Ongoing</option><option value="returned">Returned</option></select>
+                        </div>
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn-primary">Save</button>
+                            <button type="button" class="btn btn-text close">Cancel</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- User Modal -->
+            <div id="user-modal" class="modal">
+                <div class="modal-content">
+                    <span class="close">&times;</span>
+                    <h2>Add / Edit User</h2>
+                    <form id="user-form">
+                        <input type="hidden" id="user-email-hidden">
+                        <div class="form-group">
+                            <label for="user-name-input">Name</label>
+                            <input type="text" id="user-name-input" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="user-email-input">Email</label>
+                            <input type="email" id="user-email-input" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="user-role-input">Role</label>
+                            <select id="user-role-input"><option value="user">User</option><option value="admin">Admin</option></select>
+                        </div>
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn-primary">Save</button>
+                            <button type="button" class="btn btn-text close">Cancel</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Detail Modal (generic) -->
+            <div id="detail-modal" class="modal">
+                <div class="modal-content">
+                    <span class="close">&times;</span>
+                    <h2>Details</h2>
+                    <div id="detail-content" style="max-height:60vh;overflow:auto;"></div>
+                    <div class="form-actions">
+                        <button id="detail-pdf-btn" class="btn btn-secondary">Export PDF</button>
+                        <button class="btn btn-text close">Close</button>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Login Modal (moved outside .app-container to avoid blur affecting it) -->
+    <div id="login-modal" class="modal">
+        <div class="modal-content">
+            <h2>Login</h2>
+            <form id="login-form">
+                <div class="form-group">
+                    <label for="login-email">Email</label>
+                    <input type="email" id="login-email" required>
+                </div>
+                <div class="form-group">
+                    <label for="login-password">Password</label>
+                    <input type="password" id="login-password" required>
+                </div>
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary">Login</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="assets/js/i18n.js"></script>
+    <script src="assets/js/app.js"></script>
+    <script src="assets/js/scripts.js"></script>
+    <script src="assets/js/auth.js"></script>
+    <script src="assets/js/charts.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.9.3/html2pdf.bundle.min.js"></script>
+</body>
+</html>
